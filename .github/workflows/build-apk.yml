@@ -34,6 +34,7 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
           apk="$RUNNER_TEMP/${archive%.tar.zst}/staging_dir/host/bin/apk"
           sh -n xboxdl
+          mkdir -p dist
           sudo python3 -B build_apk.py "$apk"
           "$apk" adbdump --allow-untrusted dist/*.apk > "$RUNNER_TEMP/metadata"
           grep -Fx '  arch: noarch' "$RUNNER_TEMP/metadata"
